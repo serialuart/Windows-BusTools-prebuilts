@@ -1,5 +1,7 @@
 # Windows 10 IoT Core Samples BusTools prebuilts
 
+This repository contains the code for BusTools extracted from the Windows 10 IoT Core Samples repository, and builds it using GitHub Actions.
+
 | Architecture | Link (nightly.link) | dissonant.dev mirror |
 |--------------|---------------------|----------------------|
 | x64 | [BusTools prebuilt for x64.zip](https://nightly.link/serialuart/Windows-BusTools-prebuilts/workflows/build/develop/BusTools%20prebuilt%20for%20x64.zip) | [Mirror](https://cloud.dissonant.dev/s/dJ3g4nGt5zPErib) |
@@ -8,6 +10,14 @@
 | ARM | [BusTools prebuilt for ARM](https://nightly.link/serialuart/Windows-BusTools-prebuilts/workflows/build/develop/BusTools%20prebuilt%20for%20ARM.zip) | [Mirror](https://cloud.dissonant.dev/s/M7zo7Rz9JZKgNt3) |
 
 *(Note that the non-x64 binaries have not been tested - if they don't run, feel free to open an issue.)*
+
+This bundle includes:
+
+* GpioTestTool
+* I2cTestTool
+* MinComm (UART)
+* PwmTestTool
+* SpiTestTool
 
 ## Why?
 
