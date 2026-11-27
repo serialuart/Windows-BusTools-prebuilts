@@ -5,7 +5,7 @@ on: [push, pull_request]
 
 jobs:
   run-msbuild:
-    runs-on: windows-latest
+    runs-on: windows-2019
     name: Build with MSBuild
     strategy:
       matrix:
@@ -14,19 +14,6 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
-
-      - name: Get Windows 10 SDK 17134
-        run: winget install -e --id Microsoft.WindowsSDK.10.0.17134 --disable-interactivity --accept-source-agreements --accept-package-agreements
-
-      - name: Get Windows 10 SDK 17763
-        run: winget install -e --id Microsoft.WindowsSDK.10.0.17763 --disable-interactivity --accept-source-agreements --accept-package-agreements
-
-      - name: Upload winget log
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: winget-log
-          path: C:\Users\runneradmin\AppData\Local\Packages\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\LocalState\DiagOutputDir\*.log
 
       - name: Setup MSBuild and add to PATH
         uses: microsoft/setup-msbuild@v3
