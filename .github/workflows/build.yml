@@ -9,7 +9,7 @@ jobs:
     name: Build with MSBuild
     strategy:
       matrix:
-        platform: [x64, x86, ARM64]
+        platform: [x64, x86, ARM64, ARM]
 
     steps:
       - name: Checkout code
@@ -21,9 +21,15 @@ jobs:
       - name: Get Windows 10 SDK 17763
         run: winget install -e --id Microsoft.WindowsSDK.10.0.17763 --disable-interactivity --accept-source-agreements --accept-package-agreements
 
+      - name: Upload winget log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: winget-log
+          path: C:\Users\runneradmin\AppData\Local\Packages\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\LocalState\DiagOutputDir\*.log
+
       - name: Setup MSBuild and add to PATH
         uses: microsoft/setup-msbuild@v3
 
       - name: Run MSBuild
         run: msbuild .\BusTools\windows-iot-bus-tools.sln -t:rebuild -verbosity:diag -property:Configuration=Release -property:Platform=${{ matrix.platform }}
-
