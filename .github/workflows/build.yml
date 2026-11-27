@@ -1,0 +1,29 @@
+
+name: Build
+
+on: [push, pull_request]
+
+jobs:
+  run-msbuild:
+    runs-on: windows-latest
+    name: Build with MSBuild
+    strategy:
+      matrix:
+        platform: [x64, x86, ARM64]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Get Windows 10 SDK 17134
+        run: winget install -e --id Microsoft.WindowsSDK.10.0.17134 --disable-interactivity --accept-source-agreements --accept-package-agreements
+
+      - name: Get Windows 10 SDK 17763
+        run: winget install -e --id Microsoft.WindowsSDK.10.0.17763 --disable-interactivity --accept-source-agreements --accept-package-agreements
+
+      - name: Setup MSBuild and add to PATH
+        uses: microsoft/setup-msbuild@v3
+
+      - name: Run MSBuild
+        run: msbuild .\BusTools\windows-iot-bus-tools.sln -t:rebuild -verbosity:diag -property:Configuration=Release -property:Platform=${{ matrix.platform }}
+
