@@ -43,10 +43,18 @@ jobs:
       - name: Run MSBuild
         run: msbuild .\BusTools\windows-iot-bus-tools.sln -t:rebuild -verbosity:diag -property:Configuration=Release -property:Platform=${{ matrix.platform }} -property:PlatformToolset=v142
 
-      - name: Upload artifacts
+      # All of the releases for all platforms go under BusTools\(platform)\Release... except x86 for some reason, which just puts it in BusTools\Release.
+
+      - if: ${{ matrix.platform == "x86"}}
+        name: Upload artifacts
         uses: actions/upload-artifact@v7
         with:
           name: BusTools prebuilt for ${{ matrix.platform }}
-          # All of the releases for all platforms go under BusTools\(platform)\Release... except x86 for some reason, which just puts it in BusTools\Release.
+          path: D:\a\Windows-BusTools-prebuilts\Windows-BusTools-prebuilts\BusTools\Release
 
-          path: D:\a\Windows-BusTools-prebuilts\Windows-BusTools-prebuilts\BusTools\(${{ matrix.platform }})?\Release
+      - if: ${{ matrix.platform != "x86"}}
+        name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: BusTools prebuilt for ${{ matrix.platform }}
+          path: D:\a\Windows-BusTools-prebuilts\Windows-BusTools-prebuilts\BusTools\${{ matrix.platform }}\Release
