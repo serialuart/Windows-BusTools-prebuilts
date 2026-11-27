@@ -32,7 +32,7 @@ jobs:
             $exe = "$env:RUNNER_TEMP\winsdksetup-$ver.exe"
             $log = "$env:RUNNER_TEMP\sdk-$ver.log"
             Invoke-WebRequest -Uri $sdks[$ver] -OutFile $exe
-            $p = Start-Process $exe -Wait -PassThru -ArgumentList @("/features") + $features + @("/quiet", "/norestart", "/log", $log)
+            $p = Start-Process $exe -Wait -PassThru -ArgumentList (@("/features") + $features + @("/quiet", "/norestart", "/log", $log))
             if ($p.ExitCode -ne 0) { Get-Content $log -Tail 50; exit $p.ExitCode }
           }
 
