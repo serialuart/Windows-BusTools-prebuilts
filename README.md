@@ -1,6 +1,7 @@
 # Windows 10 IoT Core Samples BusTools prebuilts
 
 | Architecture | Link (nightly.link) | dissonant.dev mirror |
+|--------------|---------------------|----------------------|
 | x64 | [BusTools prebuilt for x64.zip](https://nightly.link/serialuart/Windows-BusTools-prebuilts/workflows/build/develop/BusTools%20prebuilt%20for%20x64.zip) | [Mirror](https://cloud.dissonant.dev/s/dJ3g4nGt5zPErib) |
 | x86 | [BusTools prebuilt for x86.zip](https://nightly.link/serialuart/Windows-BusTools-prebuilts/workflows/build/develop/BusTools%20prebuilt%20for%20x86.zip) | [Mirror](https://cloud.dissonant.dev/s/zEWDnYkx2M54SYP) |
 | ARM64 | [BusTools prebuilt for ARM64](https://nightly.link/serialuart/Windows-BusTools-prebuilts/workflows/build/develop/BusTools%20prebuilt%20for%20ARM64.zip) | [Mirror](https://cloud.dissonant.dev/s/Fix8wDPW3es3yic) |
