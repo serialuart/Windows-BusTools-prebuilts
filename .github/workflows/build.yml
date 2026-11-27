@@ -36,10 +36,14 @@ jobs:
             if ($p.ExitCode -ne 0) { Get-Content $log -Tail 50; exit $p.ExitCode }
           }
 
-
       - name: Setup MSBuild and add to PATH
         uses: microsoft/setup-msbuild@v3
 
       # Force PlatformToolset=v142 (v141/VS 2017 is not available in runner, and I couldn't find any examples of anyone installing it manually...)
       - name: Run MSBuild
         run: msbuild .\BusTools\windows-iot-bus-tools.sln -t:rebuild -verbosity:diag -property:Configuration=Release -property:Platform=${{ matrix.platform }} -property:PlatformToolset=v142
+
+    - uses: actions/upload-artifact@v7
+      with:
+        name: BusTools prebuilt for ${{ matrix.platform }}
+        path: .\BusTools\Release
