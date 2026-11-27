@@ -49,4 +49,4 @@ jobs:
           name: BusTools prebuilt for ${{ matrix.platform }}
           # All of the releases for all platforms go under BusTools\(platform)\Release... except x86 for some reason, which just puts it in BusTools\Release.
 
-          path: D:\a\Windows-BusTools-prebuilts\Windows-BusTools-prebuilts\BusTools\(${{ matrix.platform }}\)?\Release
+          path: D:\a\Windows-BusTools-prebuilts\Windows-BusTools-prebuilts\BusTools\(${{ matrix.platform }})?\Release
